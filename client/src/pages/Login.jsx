@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useAuth } from "@/context/AuthContext";
-import QuickstoreLogo from '../assets/images/storelogo.png';
+import QuickstoreLogo from '../assets/images/applogo.png';
 import GoogleLogo from '../assets/images/google.svg';
 import { toast } from "sonner";
 import { Eye, EyeOff } from "lucide-react";
@@ -51,7 +51,7 @@ export default function Login() {
   <div className="absolute bottom-[-10rem] left-1/3 w-[30rem] h-[30rem] bg-emerald-200 rounded-full blur-3xl opacity-30 animate-floatSlow" />
 
   <div className="relative z-10 flex flex-col items-center">
-    <img src={QuickstoreLogo} alt="Logo" className="w-28 mb-3"/>
+    <img src={QuickstoreLogo} alt="Logo" className="w-36.5 mb-0 brightness-0"/>
 
     <div className="backdrop-blur-xl bg-white/90 rounded-md shadow-xl duration-300 hover:shadow-2xl">
       <Card className="w-[90vw] sm:w-[350px] border border-gray-300 rounded-md shadow-sm">

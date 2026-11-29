@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import axiosInstance from "@/api/axiosInstance";
-import QuickstoreLogo from "../assets/images/storelogo.png";
+import QuickstoreLogo from "../assets/images/applogo.png";
 import { toast } from "sonner";
 import { Eye, EyeOff, Lock, CheckCircle2 } from "lucide-react";
 
@@ -60,7 +60,7 @@ export default function ResetPasswordPage() {
 
       <div className="relative z-10 flex flex-col items-center">
         <Link to="/">
-          <img src={QuickstoreLogo} alt="Logo" className="w-28 mb-3" />
+          <img src={QuickstoreLogo} alt="Logo" className="w-36.5 mb-0 brightness-0"/>
         </Link>
 
         <div className="backdrop-blur-xl bg-white/90 rounded-md shadow-xl duration-300 hover:shadow-2xl">
