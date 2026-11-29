@@ -38,7 +38,7 @@ const Home = () => {
         if (category && category !== "All") params.append("category", category);
         if (sort) params.append("sort", sort);
         params.append("page", page.toString());
-        params.append("limit", "10");
+        params.append("limit", "15");
 
         const { data } = await axiosInstance.get(`/products/getProducts?${params.toString()}`);
         if (!isMounted) return;
