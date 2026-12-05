@@ -1,11 +1,10 @@
-import React from "react";
+import React, { useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination, Navigation, EffectFade } from "swiper/modules";
-import { ArrowRight } from "lucide-react";
+import { Autoplay, Pagination, EffectFade } from "swiper/modules";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 import "swiper/css";
 import "swiper/css/pagination";
-import "swiper/css/navigation";
 import "swiper/css/effect-fade";
 
 import LottieAnimation from "@/components/LottieAnimation";
@@ -53,17 +52,21 @@ const HERO_SLIDES = [
 ];
 
 export default function HomeBannerCarousel({ onShopNow }) {
+  const swiperRef = useRef(null);
+
   return (
-    <div className="relative w-full max-w-[1400px] mx-auto overflow-hidden rounded-b-2xl shadow-sm border-b border-gray-200/80 mt-0">
+    <div className="relative w-full max-w-[1400px] mx-auto overflow-hidden rounded-b-2xl shadow-sm border-b border-gray-200/80 mt-0 group">
       <Swiper
-        modules={[Autoplay, Pagination, Navigation, EffectFade]}
+        modules={[Autoplay, Pagination, EffectFade]}
+        onSwiper={(swiper) => {
+          swiperRef.current = swiper;
+        }}
         effect="fade"
         fadeEffect={{ crossFade: true }}
         loop
         autoplay={{ delay: 4500, disableOnInteraction: false }}
         pagination={{ clickable: true }}
-        navigation
-        className="home-banner [--swiper-navigation-color:#1f2937] [--swiper-pagination-color:#eab308] [--swiper-pagination-bullet-inactive-color:#6b7280] [--swiper-pagination-bullet-inactive-opacity:0.4] [--swiper-navigation-size:24px] [&_.swiper-button-next]:hidden sm:[&_.swiper-button-next]:flex [&_.swiper-button-prev]:hidden sm:[&_.swiper-button-prev]:flex"
+        className="home-banner [--swiper-pagination-color:#eab308] [--swiper-pagination-bullet-inactive-color:#6b7280] [--swiper-pagination-bullet-inactive-opacity:0.4]"
       >
         {HERO_SLIDES.map((slide) => (
           <SwiperSlide key={slide.id}>
@@ -74,7 +77,7 @@ export default function HomeBannerCarousel({ onShopNow }) {
               <div className="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-white/60 blur-3xl pointer-events-none" />
               <div className="absolute -bottom-24 right-10 w-80 h-80 rounded-full bg-yellow-300/20 blur-3xl pointer-events-none" />
 
-              <div className="relative z-10 max-w-7xl mx-auto h-full px-5 sm:px-12 md:px-16 pt-4 pb-10 sm:py-0 sm:pb-4 flex flex-col-reverse sm:flex-row items-center justify-center sm:justify-between gap-3 sm:gap-6 lg:gap-12">
+              <div className="relative z-10 max-w-7xl mx-auto h-full px-5 sm:px-16 md:px-20 pt-4 pb-10 sm:py-0 sm:pb-4 flex flex-col-reverse sm:flex-row items-center justify-center sm:justify-between gap-3 sm:gap-6 lg:gap-12">
                 {/* Text & CTA Column (full-width stacked on mobile, ~46% on tablet/desktop) */}
                 <div className="w-full sm:w-[48%] lg:w-[44%] text-center sm:text-left shrink-0 flex flex-col items-center sm:items-start">
                   <span
@@ -115,6 +118,25 @@ export default function HomeBannerCarousel({ onShopNow }) {
           </SwiperSlide>
         ))}
       </Swiper>
+
+      {/* Custom Frosted Glass Prev / Next Controls */}
+      <button
+        type="button"
+        onClick={() => swiperRef.current?.slidePrev()}
+        aria-label="Previous slide"
+        className="hidden sm:flex items-center justify-center absolute left-3 md:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/80 hover:bg-white backdrop-blur-md border border-gray-200/80 shadow-md text-gray-800 opacity-80 group-hover:opacity-100 hover:scale-105 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400"
+      >
+        <ChevronLeft size={20} />
+      </button>
+
+      <button
+        type="button"
+        onClick={() => swiperRef.current?.slideNext()}
+        aria-label="Next slide"
+        className="hidden sm:flex items-center justify-center absolute right-3 md:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/80 hover:bg-white backdrop-blur-md border border-gray-200/80 shadow-md text-gray-800 opacity-80 group-hover:opacity-100 hover:scale-105 active:scale-95 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400"
+      >
+        <ChevronRight size={20} />
+      </button>
     </div>
   );
 }
