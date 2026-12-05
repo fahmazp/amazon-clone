@@ -1,69 +1,120 @@
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Navigation, EffectFade } from "swiper/modules";
+import { ArrowRight } from "lucide-react";
 
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import "swiper/css/effect-fade";
 
-import img1 from "@/assets/images/img1.png";
-import img2 from "@/assets/images/img2.png";
-import img3 from "@/assets/images/img3.png";
-import img4 from "@/assets/images/img4.png";
-import img5 from "@/assets/images/img5.png";
-import img6 from "@/assets/images/img6.png";
+import LottieAnimation from "@/components/LottieAnimation";
+import heroShopping from "@/assets/animations/hero-shopping.json";
+import heroFestive from "@/assets/animations/hero-christmas.json";
+import heroDelivery from "@/assets/animations/hero-ecommerce.json";
 
-const banners = [
-  { id: 1, img: img1, alt: "Latest Electronics Sale" },
-  { id: 2, img: img2, alt: "Big Deals Week" },
-  { id: 3, img: img6, alt: "Shop Festival Collections" },
-  { id: 4, img: img4, alt: "All Your Needs" },
-  { id: 5, img: img3, alt: "Weekly Discounts" },
-  { id: 6, img: img5, alt: "Grab Festive Offers" }
+const HERO_SLIDES = [
+  {
+    id: 1,
+    badge: "Trending",
+    badgeClass: "bg-indigo-100/90 border-indigo-200 text-indigo-800",
+    title: "Latest Collections",
+    subtitle:
+      "Latest trends and must-have products curated just for you. Discover what's new and grab them before they're gone!",
+    ctaText: "Explore All",
+    category: "All",
+    bgGradient: "bg-gradient-to-br from-indigo-50 via-purple-50 to-sky-100",
+    animationData: heroShopping,
+  },
+  {
+    id: 2,
+    badge: "Festive Picks",
+    badgeClass: "bg-rose-100/90 border-rose-200 text-rose-800",
+    title: "Mega Christmas Sale",
+    subtitle:
+      "Refresh your living space and gift something memorable for every occasion.",
+    ctaText: "Shop Home",
+    category: "Home",
+    bgGradient: "bg-gradient-to-br from-sky-50 via-rose-50 to-amber-50",
+    animationData: heroFestive,
+  },
+  {
+    id: 3,
+    badge: "Fast & Reliable",
+    badgeClass: "bg-amber-100/90 border-amber-200 text-amber-800",
+    title: "Free Shipping & COD",
+    subtitle:
+      "Enjoy free delivery on orders above ₹100 with Cash on Delivery available across India.",
+    ctaText: "Browse All Products",
+    category: "All",
+    bgGradient: "bg-gradient-to-br from-amber-50 via-orange-50 to-rose-100",
+    animationData: heroDelivery,
+  },
 ];
 
-export default function HomeBannerCarousel({onShopNow}) {
+export default function HomeBannerCarousel({ onShopNow }) {
   return (
-    <div className="relative w-full max-w-[1400px] mx-auto overflow-hidden rounded-b-2xl shadow-md mt-0">
-
+    <div className="relative w-full max-w-[1400px] mx-auto overflow-hidden rounded-b-2xl shadow-sm border-b border-gray-200/80 mt-0">
       <Swiper
         modules={[Autoplay, Pagination, Navigation, EffectFade]}
         effect="fade"
+        fadeEffect={{ crossFade: true }}
         loop
-        autoplay={{ delay: 3500, disableOnInteraction: false }}
+        autoplay={{ delay: 4500, disableOnInteraction: false }}
         pagination={{ clickable: true }}
         navigation
-        className="home-banner"
+        className="home-banner [--swiper-navigation-color:#1f2937] [--swiper-pagination-color:#eab308] [--swiper-pagination-bullet-inactive-color:#6b7280] [--swiper-pagination-bullet-inactive-opacity:0.4] [--swiper-navigation-size:24px] [&_.swiper-button-next]:hidden sm:[&_.swiper-button-next]:flex [&_.swiper-button-prev]:hidden sm:[&_.swiper-button-prev]:flex"
       >
-        {banners.map((banner) => (
-          <SwiperSlide key={banner.id}>
-            <div className="relative w-full">
-              <img
-                src={banner.img}
-                alt={banner.alt}
-                className="w-full h-[250px] sm:h-[300px] md:h-[360px] lg:h-[430px] object-cover transform transition-transform duration-2000 scale-100 hover:scale-105"
-              />
-
-              <div className="absolute bottom-0 left-0 w-full h-24 bg-linear-to-t from-black to-transparent pointer-events-none" />
-
-              <div className="absolute left-6 bottom-4 md:bottom-10 text-gray-200 drop-shadow-3xl">
-                <h2 className="text-lg md:text-2xl font-semibold">{banner.alt}</h2>
-            <button
-              onClick={onShopNow}
-              className="mt-0.5 md:mt-2 px-2.5 md:px-5 py-2 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold rounded shadow transition active:scale-95"
+        {HERO_SLIDES.map((slide) => (
+          <SwiperSlide key={slide.id}>
+            <div
+              className={`relative w-full h-[430px] sm:h-[360px] md:h-[410px] lg:h-[450px] ${slide.bgGradient} overflow-hidden`}
             >
-              Shop Now
-            </button>
+              {/* Subtle ambient background accents */}
+              <div className="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-white/60 blur-3xl pointer-events-none" />
+              <div className="absolute -bottom-24 right-10 w-80 h-80 rounded-full bg-yellow-300/20 blur-3xl pointer-events-none" />
 
+              <div className="relative z-10 max-w-7xl mx-auto h-full px-5 sm:px-12 md:px-16 pt-4 pb-10 sm:py-0 sm:pb-4 flex flex-col-reverse sm:flex-row items-center justify-center sm:justify-between gap-3 sm:gap-6 lg:gap-12">
+                {/* Text & CTA Column (full-width stacked on mobile, ~46% on tablet/desktop) */}
+                <div className="w-full sm:w-[48%] lg:w-[44%] text-center sm:text-left shrink-0 flex flex-col items-center sm:items-start">
+                  <span
+                    className={`inline-block backdrop-blur-sm border text-[11px] sm:text-xs font-semibold tracking-wide px-3 py-1 rounded-full mb-2 sm:mb-3 ${slide.badgeClass}`}
+                  >
+                    {slide.badge}
+                  </span>
+
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-bold text-gray-900 leading-tight tracking-tight">
+                    {slide.title}
+                  </h2>
+
+                  <p className="text-xs sm:text-sm md:text-base text-gray-600 mt-1.5 sm:mt-3 max-w-md line-clamp-2 sm:line-clamp-none">
+                    {slide.subtitle}
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => onShopNow?.(slide.category)}
+                    className="mt-4 sm:mt-6 inline-flex items-center gap-2 px-5 sm:px-6 py-2 sm:py-2.5 bg-yellow-400 hover:bg-yellow-500 text-gray-900 text-xs sm:text-sm font-semibold rounded-md shadow-sm transition active:scale-95 cursor-pointer"
+                  >
+                    {slide.ctaText}
+                    <ArrowRight size={16} />
+                  </button>
+                </div>
+
+                {/* Lottie Hero Illustration (top on mobile, right column on tablet/desktop) */}
+                <div className="w-full sm:w-auto sm:flex-1 sm:h-full flex items-center justify-center min-w-0">
+                  <LottieAnimation
+                    animationData={slide.animationData}
+                    loop={true}
+                    className="w-full max-w-[260px] sm:max-w-[320px] md:max-w-[440px] lg:max-w-[560px] xl:max-w-[620px] h-[165px] sm:h-[280px] md:h-[340px] lg:h-[400px] drop-shadow-md"
+                    ariaLabel={slide.title}
+                  />
+                </div>
               </div>
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
-
-        <div className="absolute bottom-0 left-0 w-full h-24 bg-linear-to-t from-white to-transparent pointer-events-none" />
-
     </div>
   );
 }

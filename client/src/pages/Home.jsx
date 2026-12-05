@@ -85,9 +85,17 @@ const Home = () => {
     }, 100);
   };
 
+  const handleBannerShopNow = (selectedCategory) => {
+    if (selectedCategory) {
+      setCategory(selectedCategory);
+      setPage(1);
+    }
+    scrollToProducts();
+  };
+
   return (
-    <div className="min-h-screen bg-gray-50 pb-16">
-      <HomeBannerCarousel onShopNow={scrollToProducts} />
+    <div className="min-h-screen bg-white pb-16">
+      <HomeBannerCarousel onShopNow={handleBannerShopNow} />
 
       <div ref={productsRef} className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         {/* Filter & Sort Bar */}
