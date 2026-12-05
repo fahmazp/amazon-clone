@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { useCart } from "@/context/CartContext";
 import { Link, useNavigate } from "react-router-dom";
-import { ShoppingBag, Trash2, Share2, ArrowRight } from "lucide-react";
+import { Trash2, Share2, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
+import LottieAnimation from "@/components/LottieAnimation";
+import emptyCartAnimation from "@/assets/animations/empty-cart.json";
 
 const CartPage = () => {
   const {
@@ -86,10 +88,13 @@ const CartPage = () => {
 
   if (!cart || cart.length === 0) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-16 text-center flex flex-col items-center">
-        <div className="w-20 h-20 bg-yellow-50 rounded-full flex items-center justify-center text-yellow-600 mb-4">
-          <ShoppingBag size={36} />
-        </div>
+      <div className="max-w-4xl mx-auto px-4 py-10 text-center flex flex-col items-center">
+        <LottieAnimation
+          animationData={emptyCartAnimation}
+          loop={true}
+          className="w-56 h-56 mb-2"
+          ariaLabel="Empty shopping cart illustration"
+        />
         <h2 className="text-2xl font-bold text-gray-800 mb-2">Your Cart is Empty</h2>
         <p className="text-gray-500 max-w-sm mb-6">
           Looks like you haven't added anything to your cart yet. Explore our latest arrivals!

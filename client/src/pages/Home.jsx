@@ -3,7 +3,7 @@ import axiosInstance from "@/api/axiosInstance";
 import ProductCard from "@/components/ProductCard";
 import { useSearch } from "@/context/SearchContext";
 import HomeBannerCarousel from "@/components/HomeBannerCarousel";
-import { ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const CATEGORIES = [
   "All",
@@ -95,9 +95,6 @@ const Home = () => {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             {/* Category Filter Chips */}
             <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
-              <span className="text-xs font-semibold uppercase text-gray-500 tracking-wider flex items-center gap-1">
-                <SlidersHorizontal size={14} /> Category:
-              </span>
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
@@ -140,13 +137,15 @@ const Home = () => {
 
         {/* Product Grid */}
         {loading ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
             {Array.from({ length: 10 }).map((_, i) => (
-              <div key={i} className="border border-gray-200 rounded-lg p-4 bg-white animate-pulse">
-                <div className="w-full h-48 bg-gray-200 mb-3 rounded"></div>
-                <div className="h-4 bg-gray-200 mb-2 rounded w-3/4"></div>
-                <div className="h-3 bg-gray-200 mb-2 rounded w-1/2"></div>
-                <div className="h-8 bg-gray-300 rounded mt-4"></div>
+              <div key={i} className="border border-gray-200 rounded-lg overflow-hidden bg-white animate-pulse">
+                <div className="w-full h-52 bg-gray-200"></div>
+                <div className="p-3.5">
+                  <div className="h-4 bg-gray-200 mb-2 rounded w-3/4"></div>
+                  <div className="h-3 bg-gray-200 mb-2 rounded w-1/2"></div>
+                  <div className="h-8 bg-gray-300 rounded mt-4"></div>
+                </div>
               </div>
             ))}
           </div>
@@ -170,7 +169,7 @@ const Home = () => {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
               {products.map((product) => (
                 <ProductCard key={product._id} product={product} />
               ))}
