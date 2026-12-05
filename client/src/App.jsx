@@ -14,6 +14,7 @@ import AdminRoute from "./components/AdminRoute";
 import AdminProductsPage from "./pages/admin/AdminProductsPage";
 import AdminProductEditPage from "./pages/admin/AdminProductEditPage";
 import AdminCategoriesPage from "./pages/admin/AdminCategoriesPage";
+import NotFoundPage from "./pages/NotFoundPage";
 import { Toaster } from "@/components/ui/sonner";
 
 function App() {
@@ -36,6 +37,9 @@ function App() {
             <Route path="/admin/product/:id/edit" element={<AdminProductEditPage />} />
             <Route path="/admin/categories" element={<AdminCategoriesPage />} />
           </Route>
+
+          {/* Fallback 404 Route */}
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
 
         {/* Auth routes */}

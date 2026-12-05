@@ -92,7 +92,7 @@ const CartPage = () => {
         <LottieAnimation
           animationData={emptyCartAnimation}
           loop={true}
-          className="w-56 h-56 mb-2"
+          className="w-56 h-56 mb-1"
           ariaLabel="Empty shopping cart illustration"
         />
         <h2 className="text-2xl font-bold text-gray-800 mb-2">Your Cart is Empty</h2>
