@@ -11,18 +11,19 @@ import LottieAnimation from "@/components/LottieAnimation";
 import heroShopping from "@/assets/animations/hero-shopping.json";
 import heroFestive from "@/assets/animations/hero-christmas.json";
 import heroDelivery from "@/assets/animations/hero-ecommerce.json";
+import heroShoppingEcom from "@/assets/animations/shopping-bag.json";
 
 const HERO_SLIDES = [
-  {
+    {
     id: 1,
-    badge: "Trending",
-    badgeClass: "bg-indigo-100/90 border-indigo-200 text-indigo-800",
-    title: "Latest Collections",
+    badge: "Fast & Reliable",
+    badgeClass: "bg-amber-100/90 border-amber-200 text-amber-800",
+    title: "Free Shipping & COD",
     subtitle:
-      "Latest trends and must-have products curated just for you. Discover what's new and grab them before they're gone!",
-    ctaText: "Explore All",
+      "Enjoy free delivery on orders above ₹100 with Cash on Delivery available across India.",
+    ctaText: "Browse All Products",
     category: "All",
-    bgGradient: "bg-gradient-to-br from-indigo-50 via-purple-50 to-sky-100",
+    bgGradient: "bg-gradient-to-br from-amber-50 via-orange-50 to-rose-100",
     animationData: heroShopping,
   },
   {
@@ -39,15 +40,25 @@ const HERO_SLIDES = [
   },
   {
     id: 3,
-    badge: "Fast & Reliable",
-    badgeClass: "bg-amber-100/90 border-amber-200 text-amber-800",
-    title: "Free Shipping & COD",
+    // badge: "Trending",
+    // badgeClass: "bg-indigo-100/90 border-indigo-200 text-indigo-800",
+    title: "Latest Collections",
     subtitle:
-      "Enjoy free delivery on orders above ₹100 with Cash on Delivery available across India.",
-    ctaText: "Browse All Products",
+      "Latest trends and must-have products curated just for you. Discover what's new and grab them before they're gone!",
+    ctaText: "Explore All",
     category: "All",
-    bgGradient: "bg-gradient-to-br from-amber-50 via-orange-50 to-rose-100",
+    bgGradient: "bg-gradient-to-br from-indigo-50 via-purple-50 to-sky-100",
     animationData: heroDelivery,
+  },
+  {
+    id: 4,
+    title: "Weekly Flash Deals",
+    subtitle:
+      "Handpicked bestsellers on clothing at unbeatable markdowns—grab top-rated picks before stock runs out.",
+    ctaText: "Grab Deals",
+    category: "Fashion",
+    bgGradient: "bg-gradient-to-br from-teal-50 via-emerald-50 to-cyan-100",
+    animationData: heroShoppingEcom,
   },
 ];
 
@@ -55,7 +66,7 @@ export default function HomeBannerCarousel({ onShopNow }) {
   const swiperRef = useRef(null);
 
   return (
-    <div className="relative w-full max-w-[1400px] mx-auto overflow-hidden rounded-b-2xl shadow-sm border-b border-gray-200/80 mt-0 group">
+    <div className="relative w-full overflow-hidden mt-0 group">
       <Swiper
         modules={[Autoplay, Pagination, EffectFade]}
         onSwiper={(swiper) => {
@@ -66,7 +77,7 @@ export default function HomeBannerCarousel({ onShopNow }) {
         loop
         autoplay={{ delay: 4500, disableOnInteraction: false }}
         pagination={{ clickable: true }}
-        className="home-banner [--swiper-pagination-color:#eab308] [--swiper-pagination-bullet-inactive-color:#6b7280] [--swiper-pagination-bullet-inactive-opacity:0.4]"
+        className="home-banner [--swiper-pagination-color:#eab308] [--swiper-pagination-bullet-inactive-color:#6b7280] [--swiper-pagination-bullet-inactive-opacity:0.4] [&_.swiper-pagination]:!bottom-4 [&_.swiper-pagination]:z-20"
       >
         {HERO_SLIDES.map((slide) => (
           <SwiperSlide key={slide.id}>
@@ -80,11 +91,13 @@ export default function HomeBannerCarousel({ onShopNow }) {
               <div className="relative z-10 max-w-7xl mx-auto h-full px-5 sm:px-16 md:px-20 pt-4 pb-10 sm:py-0 sm:pb-4 flex flex-col-reverse sm:flex-row items-center justify-center sm:justify-between gap-3 sm:gap-6 lg:gap-12">
                 {/* Text & CTA Column (full-width stacked on mobile, ~46% on tablet/desktop) */}
                 <div className="w-full sm:w-[48%] lg:w-[44%] text-center sm:text-left shrink-0 flex flex-col items-center sm:items-start">
-                  <span
-                    className={`inline-block backdrop-blur-sm border text-[11px] sm:text-xs font-semibold tracking-wide px-3 py-1 rounded-full mb-2 sm:mb-3 ${slide.badgeClass}`}
-                  >
-                    {slide.badge}
-                  </span>
+                  {slide.badge && (
+                    <span
+                      className={`inline-block backdrop-blur-sm border text-[11px] sm:text-xs font-semibold tracking-wide px-3 py-1 rounded-full mb-2 sm:mb-3 ${slide.badgeClass || ""}`}
+                    >
+                      {slide.badge}
+                    </span>
+                  )}
 
                   <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-bold text-gray-900 leading-tight tracking-tight">
                     {slide.title}
@@ -97,7 +110,7 @@ export default function HomeBannerCarousel({ onShopNow }) {
                   <button
                     type="button"
                     onClick={() => onShopNow?.(slide.category)}
-                    className="mt-4 sm:mt-6 inline-flex items-center gap-2 px-5 sm:px-6 py-2 sm:py-2.5 bg-yellow-400 hover:bg-yellow-500 text-gray-900 text-xs sm:text-sm font-semibold rounded-md shadow-sm transition active:scale-95 cursor-pointer"
+                    className="mt-4 sm:mt-6 inline-flex items-center gap-2 px-5 sm:px-6 py-2 sm:py-2.5 bg-yellow-400 hover:bg-yellow-500 text-gray-900 text-xs sm:text-sm font-semibold rounded-sm shadow-sm transition active:scale-95 cursor-pointer"
                   >
                     {slide.ctaText}
                     <ArrowRight size={16} />
@@ -118,6 +131,9 @@ export default function HomeBannerCarousel({ onShopNow }) {
           </SwiperSlide>
         ))}
       </Swiper>
+
+      {/* Seamless soft fade blending the hero into the white catalog surface */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-white via-white/55 to-transparent z-10" />
 
       {/* Custom Frosted Glass Prev / Next Controls */}
       <button
